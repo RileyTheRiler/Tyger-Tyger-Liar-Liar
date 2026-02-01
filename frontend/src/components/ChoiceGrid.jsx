@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import './ChoiceGrid.css';
 
@@ -50,4 +50,4 @@ const ChoiceButton = ({ choice, index, onClick, disabled }) => {
     );
 };
 
-export default ChoiceGrid;
+export default memo(ChoiceGrid);
