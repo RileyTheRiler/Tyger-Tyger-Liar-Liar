@@ -57,10 +57,12 @@
   font-size: 0.7rem;
 }
 
-.ctrl-btn:hover {
+.ctrl-btn:hover,
+.ctrl-btn:focus-visible {
   background: var(--tyger-orange);
   color: black;
   box-shadow: 0 0 15px var(--tyger-orange);
+  outline: none;
 }
 
 @media (max-width: 900px) {

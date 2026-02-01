@@ -9,7 +9,9 @@ const InputConsole = ({ input, setInput, handleSend, loading }) => {
     useEffect(() => {
         // Keep focus unless selecting text elsewhere
         const focusInterval = setInterval(() => {
-            if (document.activeElement !== inputRef.current && !window.getSelection().toString()) {
+            const active = document.activeElement;
+            const isBodyOrNull = active === document.body || active === null;
+            if (isBodyOrNull && !window.getSelection().toString()) {
                 inputRef.current?.focus();
             }
         }, 100);

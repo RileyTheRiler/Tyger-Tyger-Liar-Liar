@@ -8,7 +8,6 @@ const AudioManager = ({ music, sfxQueue, fearLevel = 0, mentalLoad = 0 }) => {
     const audioCtx = useRef(null);
     const musicSource = useRef(null);
     const filterNode = useRef(null);
-    const heartbeatOsc = useRef(null);
     const tensionOsc = useRef(null);
     const gainNodes = useRef({});
 

@@ -29,6 +29,13 @@
     filter: grayscale(1);
 }
 
+.choice-btn:focus-visible {
+    outline: none;
+    background-color: rgba(255, 159, 28, 0.1);
+    border-color: #ff9f1c;
+    text-shadow: 0 0 8px #ff9f1c;
+}
+
 .choice-index {
     font-family: var(--font-mono);
     color: var(--text-dim);
@@ -53,6 +60,7 @@
     transition: opacity 0.2s ease;
 }
 
-.choice-btn:hover .corner-decor {
+.choice-btn:hover .corner-decor,
+.choice-btn:focus-visible .corner-decor {
     opacity: 1;
 }

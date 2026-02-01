@@ -36,24 +36,25 @@ function App() {
   }
 
   useEffect(() => {
+    const initGame = async () => {
+      setLoading(true)
+      try {
+        const data = await startGame()
+        if (data) {
+          setHistory([{ type: 'output', text: data.output }])
+          setUiState(data.state)
+        }
+      } catch (error) {
+        console.error(error);
+        setHistory([{ type: 'output', text: "ERROR: CONNECTION_LOST_TO_MAINFRAME" }])
+      }
+      setLoading(false)
+    }
+
     if (!showTitle && !booting) {
       initGame()
     }
   }, [showTitle, booting])
-
-  const initGame = async () => {
-    setLoading(true)
-    try {
-      const data = await startGame()
-      if (data) {
-        setHistory([{ type: 'output', text: data.output }])
-        setUiState(data.state)
-      }
-    } catch (e) {
-      setHistory([{ type: 'output', text: "ERROR: CONNECTION_LOST_TO_MAINFRAME" }])
-    }
-    setLoading(false)
-  }
 
   const handleSend = async (txt) => {
     if (!txt) return
@@ -67,7 +68,8 @@ function App() {
         setHistory(prev => [...prev, { type: 'output', text: data.output }])
         setUiState(data.state)
       }
-    } catch (e) {
+    } catch (error) {
+      console.error(error);
       setHistory(prev => [...prev, { type: 'output', text: "ERROR: SIGNAL_INTERRUPTED" }])
     }
     setLoading(false)
@@ -126,11 +128,11 @@ function App() {
                 <div className="system-status">
                   SYS.ONLINE
                   <span className="ctrl-divider">|</span>
-                  <button className="ctrl-btn" onClick={() => setShowBoard(true)}>
+                  <button className="ctrl-btn" onClick={() => setShowBoard(true)} aria-label="View Mindmap">
                     [VIEW_MINDMAP]
                   </button>
                   <span className="ctrl-divider">|</span>
-                  <button className="ctrl-btn" onClick={handleShutdown}>
+                  <button className="ctrl-btn" onClick={handleShutdown} aria-label="Exit System">
                     [EXIT_SYSTEM]
                   </button>
                 </div>
