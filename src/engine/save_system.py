@@ -59,12 +59,17 @@ class EventLog:
 class SaveSystem:
     """Manages game save/load functionality with hash verification."""
     
-    def __init__(self, save_directory: str = "saves"):
+    def __init__(self, save_directory: str = "saves", export_directory: str = "exports"):
         self.save_directory = save_directory
+        self.export_directory = export_directory
         
         # Create saves directory if it doesn't exist
         if not os.path.exists(save_directory):
             os.makedirs(save_directory)
+
+        # Create exports directory if it doesn't exist
+        if not os.path.exists(export_directory):
+            os.makedirs(export_directory)
     
     def _validate_slot_id(self, slot_id: str) -> None:
         """Validate that the slot_id is safe to use as a filename."""
@@ -129,7 +134,6 @@ class SaveSystem:
 
             with open(save_path, 'w', encoding='utf-8') as f:
                 json.dump(save_data, f, indent=2, ensure_ascii=False, default=default_serializer)
-                json.dump(save_data, f, indent=2, ensure_ascii=False, default=list)
             
             print(f"[SAVE] Game saved to slot '{slot_id}'")
             return True
@@ -240,18 +244,34 @@ class SaveSystem:
             print(f"[ERROR] Failed to delete save: {e}")
             return False
     
-    def export_save(self, slot_id: str, output_path: str) -> bool:
+    def export_save(self, slot_id: str, filename: str) -> bool:
         """
-        Export a save file to a different location (for backup/sharing).
+        Export a save file to the export directory.
         
         Args:
             slot_id: Save slot to export
-            output_path: Destination file path
+            filename: Name of the file to export to (must be filename only, no paths)
         
         Returns:
             True if export was successful, False otherwise
         """
         try:
+            # Security: Prevent path traversal
+            safe_filename = os.path.basename(filename)
+            if safe_filename != filename:
+                print(f"[ERROR] Invalid export filename: '{filename}'. Paths are not allowed.")
+                return False
+
+            # Ensure valid extension (optional but good practice)
+            if not any(filename.endswith(ext) for ext in ['.json', '.txt', '.html']):
+                 print(f"[WARNING] Exporting with unusual extension: {filename}")
+
+            output_path = os.path.join(self.export_directory, safe_filename)
+
+            # Ensure the directory exists (in case it was deleted)
+            if not os.path.exists(self.export_directory):
+                os.makedirs(self.export_directory)
+
             save_data = self.load_game(slot_id)
             if not save_data:
                 return False
