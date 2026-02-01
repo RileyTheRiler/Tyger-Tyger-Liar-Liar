@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import './Layout.css';
 import './CRTEffect.css'; // We might keep this for the sidebar specifically
 
 const Layout = ({ children, sidebar, uiState }) => {
     const sanity = uiState?.sanity ?? 100;
-    const panicLevel = Math.max(0, (100 - sanity) / 100);
 
     // Simple desk lamp flicker logic
     const [lampFlicker, setLampFlicker] = useState(1);
@@ -24,7 +23,7 @@ const Layout = ({ children, sidebar, uiState }) => {
             {/* The Main Narrative Paper Area */}
             <main className="main-content">
                 <AnimatePresence mode="wait">
-                    <motion.div
+                    <Motion.div
                         key={uiState?.location || 'init'}
                         initial={{ opacity: 0, filter: 'blur(2px)' }}
                         animate={{ opacity: 1, filter: 'blur(0px)' }}
@@ -34,7 +33,7 @@ const Layout = ({ children, sidebar, uiState }) => {
                         style={{ opacity: lampFlicker }}
                     >
                         {children}
-                    </motion.div>
+                    </Motion.div>
                 </AnimatePresence>
             </main>
 

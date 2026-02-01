@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import GlitchText from './GlitchText';
 import './BootSequence.css';
 
@@ -65,14 +65,14 @@ const BootSequence = ({ onComplete }) => {
                     ))}
                 </div>
             ) : (
-                <motion.div
+                <Motion.div
                     className="wake-up-msg"
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1.2, opacity: 1 }}
                     transition={{ duration: 0.1, yoyo: Infinity }}
                 >
                     <GlitchText text="WAKE UP" />
-                </motion.div>
+                </Motion.div>
             )}
 
             <div className="scan-line-overlay"></div>
