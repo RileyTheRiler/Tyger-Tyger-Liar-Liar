@@ -26,3 +26,7 @@
 ## 2024-10-25 - [Verification Dependencies]
 **Learning:** A syntax error in a seemingly unrelated component (`StatusHUD.jsx`) can break the entire build process, preventing verification of the target component (`MindMap.jsx`).
 **Action:** When verification scripts fail with timeouts or white screens, check the browser console logs (via Playwright) for global runtime errors before assuming the issue lies in the component being tested.
+
+## 2026-02-02 - [App State & Child Re-renders]
+**Learning:** High-frequency state updates in `App.jsx` (like typing in `InputConsole`) cause the entire component tree to re-render. Expensive children like `StatusHUD` re-render unnecessarily if their props (like event handlers) are not memoized.
+**Action:** Always wrap event handlers passed to children in `useCallback` and wrap expensive child components in `React.memo` when the parent has frequent state updates.

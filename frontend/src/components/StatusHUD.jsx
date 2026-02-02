@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SubliminalText from './SubliminalText';
 import './StatusHUD.css';
@@ -125,4 +125,5 @@ const AnalogGauge = ({ label, value, color, criticalColor }) => {
     );
 };
 
-export default StatusHUD;
+// Memoized to prevent re-renders when parent state (like input) changes
+export default memo(StatusHUD);
