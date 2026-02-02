@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import './ChoiceGrid.css';
+
+// Alias motion to PascalCase to satisfy ESLint no-unused-vars rule
+const Motion = motion;
 
 const ChoiceGrid = ({ choices, handleChoice, loading }) => {
     if (!choices || choices.length === 0) return null;
@@ -22,7 +25,7 @@ const ChoiceGrid = ({ choices, handleChoice, loading }) => {
 
 const ChoiceButton = ({ choice, index, onClick, disabled }) => {
     return (
-        <motion.button
+        <Motion.button
             className="choice-btn"
             onClick={onClick}
             disabled={disabled}
@@ -46,8 +49,9 @@ const ChoiceButton = ({ choice, index, onClick, disabled }) => {
             <span className="choice-text">{choice.text}</span>
             {/* Optional decorative corner */}
             <div className="corner-decor" />
-        </motion.button>
+        </Motion.button>
     );
 };
 
-export default ChoiceGrid;
+// Memoized to prevent re-renders when parent state (like input) changes
+export default memo(ChoiceGrid);
