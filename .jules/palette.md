@@ -25,3 +25,7 @@ Format: `## YYYY-MM-DD - [Title]
 ## 2024-05-22 - Input Console Labels
 **Learning:** Terminal-style inputs often omit labels for immersion, which fails WCAG criteria.
 **Action:** Use `aria-label` to provide context without breaking the visual aesthetic. Dynamic labels (e.g., "System busy") provide excellent feedback for non-sighted users.
+
+## 2026-02-02 - [Accessible Decorative Buttons]
+**Learning:** Stylized text buttons (e.g., `[START_INVESTIGATION]`) create noisy and confusing screen reader experiences.
+**Action:** Use `aria-label` for the clean action name (e.g., "Start Investigation") and wrap the visible decorative text in `<span aria-hidden="true">`. Also, explicitly define `:focus-visible` styles to match `:hover` styles for keyboard users, as custom buttons often lack default focus indicators.
