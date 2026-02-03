@@ -25,3 +25,7 @@ Format: `## YYYY-MM-DD - [Title]
 ## 2024-05-22 - Input Console Labels
 **Learning:** Terminal-style inputs often omit labels for immersion, which fails WCAG criteria.
 **Action:** Use `aria-label` to provide context without breaking the visual aesthetic. Dynamic labels (e.g., "System busy") provide excellent feedback for non-sighted users.
+
+## 2024-05-24 - [Decorative Button Accessibility]
+**Learning:** The app uses bracketed text (e.g., `[START]`) for style. This results in noisy screen reader output (reading brackets).
+**Action:** Use `aria-label` with clean text on the button and wrap the visible decorative text in `<span aria-hidden="true">`.
