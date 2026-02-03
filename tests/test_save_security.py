@@ -12,17 +12,21 @@ class TestSaveSecurity:
 
     @pytest.fixture
     def save_system(self):
-        # Create a temporary directory for saves
-        save_dir = os.path.join(os.path.dirname(__file__), "temp_saves_security")
-        if os.path.exists(save_dir):
-            shutil.rmtree(save_dir)
+        # Create a temporary directory for saves and exports
+        base_dir = os.path.dirname(__file__)
+        save_dir = os.path.join(base_dir, "temp_saves_security")
+        export_dir = os.path.join(base_dir, "temp_exports_security")
 
-        system = SaveSystem(save_directory=save_dir)
+        if os.path.exists(save_dir): shutil.rmtree(save_dir)
+        if os.path.exists(export_dir): shutil.rmtree(export_dir)
+
+        # Updated to include export_directory
+        system = SaveSystem(save_directory=save_dir, export_directory=export_dir)
         yield system
 
         # Cleanup
-        if os.path.exists(save_dir):
-            shutil.rmtree(save_dir)
+        if os.path.exists(save_dir): shutil.rmtree(save_dir)
+        if os.path.exists(export_dir): shutil.rmtree(export_dir)
 
     def test_path_traversal_prevention(self, save_system):
         """Test that path traversal characters and invalid filenames are rejected."""
@@ -71,3 +75,22 @@ class TestSaveSecurity:
         """Test that delete with traversal path fails safely."""
         result = save_system.delete_save("../outside")
         assert result is False
+
+    def test_export_path_traversal(self, save_system):
+        """Test that export_save sanitizes filenames and enforces export directory."""
+        # Create a dummy save to export
+        save_system.save_game("test_slot", {"data": "secret"})
+
+        # Payload with traversal
+        payload = "../vulnerable.txt"
+
+        # Export should succeed but sanitize the path
+        success = save_system.export_save("test_slot", payload)
+        assert success is True
+
+        # Check it didn't write to root (implicit, check where it DID write)
+        # Check it wrote to the export directory with sanitized name
+        expected_name = "vulnerable.txt"
+        expected_path = os.path.join(save_system.export_directory, expected_name)
+
+        assert os.path.exists(expected_path), f"Should have written to {expected_path}"
