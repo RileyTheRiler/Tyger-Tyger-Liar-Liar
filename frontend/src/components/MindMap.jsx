@@ -58,7 +58,9 @@ const MindMap = ({ boardData, onClose }) => {
         <div className="mindmap-overlay">
             <div className="mindmap-container">
                 <h2 className="board-title">CASE_LOGIC_GRAPH</h2>
-                <button className="close-btn" onClick={onClose}>[CLOSE]</button>
+                <button className="close-btn" onClick={onClose} aria-label="Close Mindmap">
+                    <span aria-hidden="true">[CLOSE]</span>
+                </button>
 
                 <svg viewBox="0 0 800 600" className="mindmap-svg">
                     {/* Defs for markers */}

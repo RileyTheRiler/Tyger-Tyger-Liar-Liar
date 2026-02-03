@@ -35,12 +35,6 @@ function App() {
     }, 500)
   }
 
-  useEffect(() => {
-    if (!showTitle && !booting) {
-      initGame()
-    }
-  }, [showTitle, booting])
-
   const initGame = async () => {
     setLoading(true)
     try {
@@ -49,11 +43,17 @@ function App() {
         setHistory([{ type: 'output', text: data.output }])
         setUiState(data.state)
       }
-    } catch (e) {
+    } catch {
       setHistory([{ type: 'output', text: "ERROR: CONNECTION_LOST_TO_MAINFRAME" }])
     }
     setLoading(false)
   }
+
+  useEffect(() => {
+    if (!showTitle && !booting) {
+      initGame()
+    }
+  }, [showTitle, booting])
 
   const handleSend = async (txt) => {
     if (!txt) return
@@ -67,7 +67,7 @@ function App() {
         setHistory(prev => [...prev, { type: 'output', text: data.output }])
         setUiState(data.state)
       }
-    } catch (e) {
+    } catch {
       setHistory(prev => [...prev, { type: 'output', text: "ERROR: SIGNAL_INTERRUPTED" }])
     }
     setLoading(false)
@@ -126,12 +126,12 @@ function App() {
                 <div className="system-status">
                   SYS.ONLINE
                   <span className="ctrl-divider">|</span>
-                  <button className="ctrl-btn" onClick={() => setShowBoard(true)}>
-                    [VIEW_MINDMAP]
+                  <button className="ctrl-btn" onClick={() => setShowBoard(true)} aria-label="View Mindmap">
+                    <span aria-hidden="true">[VIEW_MINDMAP]</span>
                   </button>
                   <span className="ctrl-divider">|</span>
-                  <button className="ctrl-btn" onClick={handleShutdown}>
-                    [EXIT_SYSTEM]
+                  <button className="ctrl-btn" onClick={handleShutdown} aria-label="Exit System">
+                    <span aria-hidden="true">[EXIT_SYSTEM]</span>
                   </button>
                 </div>
               </div>
