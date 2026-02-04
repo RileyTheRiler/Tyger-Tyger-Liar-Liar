@@ -4,9 +4,6 @@
 **Learning:** `React.memo` is critical for append-only log components like `Terminal.jsx` to prevent O(N) re-renders of all previous entries on every update.
 **Action:** Inspect similar list-based components (`ChoiceGrid`, `InputConsole` history) for this pattern.
 
-**Learning:** Implicit dependencies (like `VHSEffect` in `App.jsx`) can cause runtime crashes in production/verification even if linting passes or doesn't flag them as missing modules in some environments.
-**Action:** Always verify the full component tree renders in a simulated environment (Playwright) before assuming "code looks correct".
-
 ## 2024-05-22 - [Particle System Performance]
 **Learning:** Recreating `Particle` classes inside `useEffect` causes massive memory churn and re-initialization on every render, leading to dropped frames in the `ParticleCanvas` component.
 **Action:** Define helper classes outside the component or `useEffect` scope to ensure they are created once and reused, optimizing the animation loop.
@@ -26,3 +23,7 @@
 ## 2024-10-25 - [Verification Dependencies]
 **Learning:** A syntax error in a seemingly unrelated component (`StatusHUD.jsx`) can break the entire build process, preventing verification of the target component (`MindMap.jsx`).
 **Action:** When verification scripts fail with timeouts or white screens, check the browser console logs (via Playwright) for global runtime errors before assuming the issue lies in the component being tested.
+
+## 2024-10-26 - [High-Frequency Animation Loops]
+**Learning:** React state updates inside `setInterval` (e.g. `VHSEffect`) cause full component re-renders at the interval frequency, blocking the main thread.
+**Action:** Refactor high-frequency visual effects to use `requestAnimationFrame` and direct DOM manipulation via `useRef`. Use a `propsRef` pattern to access the latest props inside the animation closure without restarting the loop.
