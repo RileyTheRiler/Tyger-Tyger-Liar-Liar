@@ -25,3 +25,7 @@ Format: `## YYYY-MM-DD - [Title]
 ## 2024-05-22 - Input Console Labels
 **Learning:** Terminal-style inputs often omit labels for immersion, which fails WCAG criteria.
 **Action:** Use `aria-label` to provide context without breaking the visual aesthetic. Dynamic labels (e.g., "System busy") provide excellent feedback for non-sighted users.
+
+## 2026-02-04 - [Focus Trap in Input Components]
+**Learning:** Using `setInterval` to enforce focus for immersion creates a severe keyboard trap (WCAG 2.1.2) unless it explicitly allows focus to reside on other interactive elements.
+**Action:** When implementing auto-focus, always check `document.activeElement` and only reclaim focus if it is `null` or `document.body` (and no text is selected).
