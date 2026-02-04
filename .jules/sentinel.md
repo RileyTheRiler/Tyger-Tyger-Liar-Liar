@@ -7,3 +7,8 @@
 **Vulnerability:** The `/api/shutdown` endpoint in `server.py` allowed unauthenticated termination of the server process via a simple POST request.
 **Learning:** Convenience features for local development (like a remote shutdown button) can become critical DoS vulnerabilities if the application is deployed or exposed on a network interface (0.0.0.0).
 **Prevention:** Removed the endpoint entirely. Server lifecycle should be managed by the infrastructure (systemd, Docker, user), not the application itself.
+
+## 2026-02-04 - Path Traversal in Debug Export
+**Vulnerability:** The `debugexport` command allowed writing arbitrary files via `SaveSystem.export_save`, which blindly trusted user input paths.
+**Learning:** Security vulnerabilities can be masked by functional bugs (in this case, a double `json.dump` corrupting save files prevented the export function from working at all, hiding the path traversal).
+**Prevention:** Always sanitize filenames using `os.path.basename` when writing to filesystem based on user input, and enforce specific export directories.
