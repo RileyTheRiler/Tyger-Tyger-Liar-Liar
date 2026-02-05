@@ -25,3 +25,7 @@ Format: `## YYYY-MM-DD - [Title]
 ## 2024-05-22 - Input Console Labels
 **Learning:** Terminal-style inputs often omit labels for immersion, which fails WCAG criteria.
 **Action:** Use `aria-label` to provide context without breaking the visual aesthetic. Dynamic labels (e.g., "System busy") provide excellent feedback for non-sighted users.
+
+## 2026-02-05 - [Accessible Decorative Text]
+**Learning:** Decorative text elements like brackets `[TEXT]` can clutter screen reader output (e.g., "left bracket text right bracket").
+**Action:** Use `aria-label` on the container for the clean text (e.g., "Start Investigation") and wrap the visible decorative text in `<span aria-hidden="true">` to preserve the visual style without polluting the audio experience.
