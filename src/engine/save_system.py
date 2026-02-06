@@ -59,12 +59,17 @@ class EventLog:
 class SaveSystem:
     """Manages game save/load functionality with hash verification."""
     
-    def __init__(self, save_directory: str = "saves"):
+    def __init__(self, save_directory: str = "saves", export_directory: str = "exports"):
         self.save_directory = save_directory
+        self.export_directory = export_directory
         
         # Create saves directory if it doesn't exist
         if not os.path.exists(save_directory):
             os.makedirs(save_directory)
+
+        # Create export directory if it doesn't exist
+        if not os.path.exists(export_directory):
+            os.makedirs(export_directory)
     
     def _validate_slot_id(self, slot_id: str) -> None:
         """Validate that the slot_id is safe to use as a filename."""
@@ -129,7 +134,6 @@ class SaveSystem:
 
             with open(save_path, 'w', encoding='utf-8') as f:
                 json.dump(save_data, f, indent=2, ensure_ascii=False, default=default_serializer)
-                json.dump(save_data, f, indent=2, ensure_ascii=False, default=list)
             
             print(f"[SAVE] Game saved to slot '{slot_id}'")
             return True
@@ -242,11 +246,11 @@ class SaveSystem:
     
     def export_save(self, slot_id: str, output_path: str) -> bool:
         """
-        Export a save file to a different location (for backup/sharing).
+        Export a save file to a secure export directory.
         
         Args:
             slot_id: Save slot to export
-            output_path: Destination file path
+            output_path: Requested filename (paths will be stripped for security)
         
         Returns:
             True if export was successful, False otherwise
@@ -256,10 +260,17 @@ class SaveSystem:
             if not save_data:
                 return False
             
-            with open(output_path, 'w', encoding='utf-8') as f:
+            # 🛡️ Sentinel: Sanitize filename to prevent path traversal
+            filename = os.path.basename(output_path)
+            if not filename:
+                filename = f"{slot_id}_export.json"
+
+            secure_path = os.path.join(self.export_directory, filename)
+
+            with open(secure_path, 'w', encoding='utf-8') as f:
                 json.dump(save_data, f, indent=2, ensure_ascii=False)
             
-            print(f"[EXPORT] Save exported to '{output_path}'")
+            print(f"[EXPORT] Save exported to '{secure_path}'")
             return True
             
         except Exception as e:
