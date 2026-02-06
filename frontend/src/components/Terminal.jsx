@@ -91,4 +91,4 @@ const formatLine = (text) => {
     return formatted;
 };
 
-export default Terminal;
+export default memo(Terminal);

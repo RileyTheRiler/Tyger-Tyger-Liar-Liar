@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { startGame, sendAction, shutdownGame } from './api'
 import Layout from './components/Layout'
 import Terminal from './components/Terminal'
@@ -37,25 +37,24 @@ function App() {
 
   useEffect(() => {
     if (!showTitle && !booting) {
+      const initGame = async () => {
+        setLoading(true)
+        try {
+          const data = await startGame()
+          if (data) {
+            setHistory([{ type: 'output', text: data.output }])
+            setUiState(data.state)
+          }
+        } catch {
+          setHistory([{ type: 'output', text: "ERROR: CONNECTION_LOST_TO_MAINFRAME" }])
+        }
+        setLoading(false)
+      }
       initGame()
     }
   }, [showTitle, booting])
 
-  const initGame = async () => {
-    setLoading(true)
-    try {
-      const data = await startGame()
-      if (data) {
-        setHistory([{ type: 'output', text: data.output }])
-        setUiState(data.state)
-      }
-    } catch (e) {
-      setHistory([{ type: 'output', text: "ERROR: CONNECTION_LOST_TO_MAINFRAME" }])
-    }
-    setLoading(false)
-  }
-
-  const handleSend = async (txt) => {
+  const handleSend = useCallback(async (txt) => {
     if (!txt) return
 
     setHistory(prev => [...prev, { type: 'input', text: `> ${txt}` }])
@@ -67,12 +66,12 @@ function App() {
         setHistory(prev => [...prev, { type: 'output', text: data.output }])
         setUiState(data.state)
       }
-    } catch (e) {
+    } catch {
       setHistory(prev => [...prev, { type: 'output', text: "ERROR: SIGNAL_INTERRUPTED" }])
     }
     setLoading(false)
     setInput("")
-  }
+  }, [])
 
   const handleShutdown = async () => {
     setHistory(prev => [...prev, { type: 'output', text: "INITIATING_SHUTDOWN_SEQUENCE..." }])

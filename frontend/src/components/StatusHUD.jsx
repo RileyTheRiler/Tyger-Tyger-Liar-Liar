@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SubliminalText from './SubliminalText';
 import './StatusHUD.css';
@@ -85,7 +85,7 @@ const StatusHUD = ({ uiState }) => {
 };
 
 // The new Analog Gauge Component - Optimized with CSS animation
-const AnalogGauge = ({ label, value, color, criticalColor }) => {
+const AnalogGauge = memo(({ label, value, color, criticalColor }) => {
     // Map 0-100 to rotation degrees. 
     // Say -45deg is 0, +45deg is 100. Range = 90deg.
     const rotation = -45 + (value / 100) * 90;
@@ -123,6 +123,6 @@ const AnalogGauge = ({ label, value, color, criticalColor }) => {
             </div>
         </div>
     );
-};
+});
 
-export default StatusHUD;
+export default memo(StatusHUD);
